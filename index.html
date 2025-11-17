@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Homework</title>
+</head>
+<body>
+  <h1>Enter the url and press "hack" to go in history-free</h1>
+  &nbsp
+  <h2> - Made by Elon<h2>
+  <input type="text" id="urlInput" placeholder="Enter URL" style="width: 250px;">
+  <button onclick="openEmbedded()">hack</button>
+
+  <script>
+    function openEmbedded() {
+      const url = document.getElementById("urlInput").value.trim();
+      if (!url) return alert("Please enter a URL");
+
+      const target = url.startsWith("http") ? url : "https://" + url;
+
+      // Open about:blank
+      const newTab = window.open("about:blank", "_blank");
+
+      // Write an iframe into the blank page
+      newTab.document.write(`
+        <iframe src="${target}"
+                style="width:100vw; height:100vh; border:0;"></iframe>
+      `);
+      newTab.document.close();
+    }
+  </script>
+</body>
+</html>
