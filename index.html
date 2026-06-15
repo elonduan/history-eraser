@@ -2,32 +2,157 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Homework</title>
+  <title>Classkick</title>
+  <style>
+    body {
+      font-family: monospace;
+      background: #0a0a0a;
+      color: white;
+      padding: 20px;
+    }
+
+    input {
+      padding: 6px;
+      margin: 4px 0;
+      font-family: monospace;
+    }
+
+    p4 {
+      color:darkgrey;
+      opacity: 0.3;
+    }
+
+    button {
+      padding: 6px;
+      margin: 0px 0;
+      font-family: monospace;
+      background:transparent;
+      class: invisible;
+      border: none;
+    }
+    .red-btn {
+      background: #ff4d4d;
+      color: white;
+      border-radius: 4px;
+    }
+
+
+
+
+
+    #links {
+      display: none;
+      margin-top: 15px;
+      border-top: 1px solid #444;
+      padding-top: 10px;
+    }
+
+    a {
+      color: #6ee7b7;
+      cursor: pointer;
+      display: block;
+      margin: 6px 0;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: #ff6b6b;
+    }
+    .input-row {
+      display: flex;
+      justify-content: space-between; /* pushes button to right */
+      align-items: center;
+    }
+
+    .input-row input {
+      flex: 1; /* input takes remaining space */
+    }
+
+  </style>
 </head>
 <body>
-  <h1>Enter the url and press "hack" to go in history-free</h1>
-  &nbsp
-  <h2> - Made by Elon<h2>
-  <input type="text" id="urlInput" placeholder="Enter URL" style="width: 250px;">
-  <button onclick="openEmbedded()">hack</button>
+
+  <!-- Password gate -->
+  <input type="password" id="passwordInput" placeholder="Enter password">
+  <button class="invisible"  onclick="checkPassword()"> </button>
+  <p id="msg" class="error"></p>
+
+  
+  <div class="input-row">
+    
+    
+    <div>
+      <button class="red-btn" onclick="fakeButton('check')">Check your password</button>
+      <button onclick="fakeButton('secret')">You Found A Secret Button!</button>
+
+    </div>
+  </div>
+
+  <!-- Hidden link list -->
+  <div id="links">
+    <h3>Protected Links</h3>
+    <a onclick="openEmbedded('https://elonduan.github.io/history-eraser/')">Double security</a>
+    <a onclick="openEmbedded('https://pranx.com/hacker/')">Pranx Hacker</a>
+    <a onclick="openEmbedded('https://duckmath.top')">DuckMaths</a>
+    <a onclick="openEmbedded('https://elonduan.github.io/spaceship-shooting/')">spaceship</a>
+    <a onclick="openEmbedded('baseballbros.io')">baseball</a>
+    <a onclick="openEmbedded('coolmathgames.com')">game</a>
+    <a onclick="openEmbedded('https://translate.kagi.com/google.com')">kagi</a>
+
+  </div>
+  <div id="embedContainer" style="margin-top:20px; display:none;">
+    <iframe id="embedFrame"
+            style="width:100%; height:80vh; border:1px solid #333;"
+            sandbox="allow-scripts allow-same-origin allow-forms">
+    </iframe>
+  </div>
+
+  <p4>There's hydrogen and helium then lithium beryllium...<p4>
+
 
   <script>
-    function openEmbedded() {
-      const url = document.getElementById("urlInput").value.trim();
-      if (!url) return alert("Please enter a URL");
+    function checkPassword() {
+      const Elementoftheperiodictable = document.getElementById("passwordInput").value;
+      const msg = document.getElementById("msg");
 
+      if (Elementoftheperiodictable === "technetium") {
+        document.getElementById("links").style.display = "block";
+        msg.textContent = "";
+      } else {
+        msg.textContent = "Wrong password";
+      }
+    }
+    function fakeButton(type) {
+      const msg = document.getElementById("msg");
+
+      msg.style.color = "#6ee7b7";
+      msg.textContent = "Processing...";
+
+      setTimeout(() => {
+        if (type === "check") {
+          msg.textContent = "Access denied";
+        } else if (type === "secret") {
+          msg.textContent = "Still incorrect, HAHA!";
+        }
+        msg.style.color = "#ff6b6b";
+      }, 1000);
+    }
+
+    function openEmbedded(url) {
       const target = url.startsWith("http") ? url : "https://" + url;
 
-      // Open about:blank
-      const newTab = window.open("about:blank", "_blank");
+      const frame = document.getElementById("embedFrame");
+      const container = document.getElementById("embedContainer");
 
-      // Write an iframe into the blank page
-      newTab.document.write(`
-        <iframe src="${target}"
-                style="width:100vw; height:100vh; border:0;"></iframe>
-      `);
-      newTab.document.close();
+      frame.src = target;
+      container.style.display = "block";
     }
+
   </script>
+
 </body>
 </html>
